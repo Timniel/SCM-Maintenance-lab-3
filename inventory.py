@@ -1,8 +1,8 @@
-# inventory.py
+# inventory.py (Updated for Preventive Maintenance)
 
 # A list of dictionaries representing the inventory items.
 # Each item has: item_name (str), quantity (int), and price (float).
-INVENTORY = [
+INVENTORY_DATA = [ # Renamed to DATA for clarity
     {"item_name": "Laptop", "quantity": 10, "price": 1200.50},
     {"item_name": "Monitor", "quantity": 25, "price": 350.00},
     {"item_name": "Keyboard", "quantity": 50, "price": 75.99},
@@ -10,6 +10,6 @@ INVENTORY = [
     {"item_name": "Webcam", "quantity": 15, "price": 50.00},
 ]
 
-# A placeholder function that will be used later
 def get_inventory():
-    return INVENTORY
+    """Returns the master list of inventory data."""
+    return INVENTORY_DATA
