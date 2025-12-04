@@ -1,26 +1,24 @@
-# app.py (Updated with Corrective + Adaptive Maintenance)
+    # app.py (Updated with Corrective + Adaptive + Perfective Maintenance)
 
-from inventory import INVENTORY
-from utils.helpers import calculate_average_price  # Import the new function
-
-
-def calculate_total_value(inventory_list):
-    """
-    Calculates the total monetary value of all stock items.
-    The value is calculated as (quantity * price) for each item.
-    """
-    total = 0
-    for item in inventory_list:
-        # 🐛 FIX: Correctly calculate the value (quantity * price)
-        total += item["quantity"] * item["price"]
-    return total
+    from inventory import INVENTORY
+    from utils.helpers import calculate_average_price
 
 
-if __name__ == "__main__":
-    total_stock_value = calculate_total_value(INVENTORY)
-    # Print total value
-    print(f"Total Stock Value: {total_stock_value}")
+    def calculate_total_value(inventory_list):
+        """
+        Calculates the total monetary value of all stock items.
+        The value is calculated as (quantity * price) for each item.
+        """
+        total = 0
+        for item in inventory_list:
+            total += item["quantity"] * item["price"]  # Corrected calculation
+        return total
 
-    # Display the new adaptive feature output
-    avg_price = calculate_average_price(INVENTORY)
-    print(f"Average Item Price: {avg_price}")
+
+    if __name__ == "__main__":
+        total_stock_value = calculate_total_value(INVENTORY)
+        avg_price = calculate_average_price(INVENTORY)
+
+        # 💅 IMPROVEMENT: Format output to two decimal places (currency style)
+        print(f"Total Stock Value: ${total_stock_value:.2f}")
+        print(f"Average Item Price: ${avg_price:.2f}")
