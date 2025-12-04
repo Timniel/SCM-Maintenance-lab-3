@@ -1,5 +1,8 @@
-# app.py (Updated for Corrective Maintenance)
+# app.py (Updated with Corrective + Adaptive Maintenance)
+
 from inventory import INVENTORY
+from utils.helpers import calculate_average_price  # Import the new function
+
 
 def calculate_total_value(inventory_list):
     """
@@ -9,9 +12,15 @@ def calculate_total_value(inventory_list):
     total = 0
     for item in inventory_list:
         # 🐛 FIX: Correctly calculate the value (quantity * price)
-        total += item["quantity"] * item["price"] 
+        total += item["quantity"] * item["price"]
     return total
+
 
 if __name__ == "__main__":
     total_stock_value = calculate_total_value(INVENTORY)
-    print(f"Total Stock Value: {total_stock_value}") # Output will be updated later
+    # Print total value
+    print(f"Total Stock Value: {total_stock_value}")
+
+    # Display the new adaptive feature output
+    avg_price = calculate_average_price(INVENTORY)
+    print(f"Average Item Price: {avg_price}")
