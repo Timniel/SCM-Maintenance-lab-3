@@ -1,14 +1,17 @@
-# app.py
+# app.py (Updated for Corrective Maintenance)
 from inventory import INVENTORY
 
-# Initial attempt to calculate total value
 def calculate_total_value(inventory_list):
+    """
+    Calculates the total monetary value of all stock items.
+    The value is calculated as (quantity * price) for each item.
+    """
     total = 0
     for item in inventory_list:
-        # Initial logic might have a bug or be incomplete
-        total += item["price"] 
+        # 🐛 FIX: Correctly calculate the value (quantity * price)
+        total += item["quantity"] * item["price"] 
     return total
 
 if __name__ == "__main__":
     total_stock_value = calculate_total_value(INVENTORY)
-    print(f"Total Stock Value: {total_stock_value}")
+    print(f"Total Stock Value: {total_stock_value}") # Output will be updated later
